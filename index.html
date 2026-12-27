@@ -92,6 +92,7 @@ h1.a{white-space:normal;width:92%;text-align:center;font-size:calc(40*var(--u))}
 .wa{position:absolute;left:calc(47*var(--u));bottom:calc(10*var(--u));z-index:6;display:flex;align-items:center;height:max(36px,calc(40*var(--u)));padding:0 16px;border-radius:99px;background:#25D366;color:#0E0D0C;font-size:max(12px,calc(14*var(--u)));font-weight:600;text-decoration:none}
 .step{display:flex;align-items:center;gap:14px}.step button{width:calc(40*var(--u));height:calc(40*var(--u));border:1.5px solid #DDD5C9;border-radius:99px}
 @media(max-width:820px){.wa{left:calc(20*var(--u));bottom:6px}}
+.co{display:block;flex:none;margin-top:14px;padding:15px;border-radius:99px;background:#0E0D0C;color:#fff;text-align:center;text-decoration:none;font-weight:600;font-size:max(14px,calc(16*var(--u)))}
 </style></head><body>
 <div class="page"><main class="stage">
 <nav class="a util"><a>Our Ateliers</a><a>Care</a><a>Journal</a><a>Sign In</a></nav>
@@ -111,7 +112,7 @@ h1.a{white-space:normal;width:92%;text-align:center;font-size:calc(40*var(--u))}
 <section class="qv" aria-label="Quick view"><div class="rod"></div><div class="img"></div><div class="info"></div><button class="close">Close ×</button></section>
 <a class="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
 </div>
-<aside class="drawer" aria-label="Cart"><div class="head"><h2>Cart</h2><b></b><button aria-label="Close cart">✕</button></div><div class="rows"></div><div class="total"></div></aside>
+<aside class="drawer" aria-label="Cart"><div class="head"><h2>Cart</h2><b></b><button aria-label="Close cart">✕</button></div><div class="rows"></div><div class="total"></div><a class="co" href="#" target="_blank" rel="noopener">Checkout on WhatsApp</a></aside>
 <script>
 const $=s=>document.querySelector(s),root=document.documentElement,body=document.body;
 const BASE='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261113_';
@@ -179,7 +180,8 @@ function show(i,quiet){if(adding)return;const p=P3[i],h=hook(),was=from(p);token
  <button class="add">Add to cart · Size S · Qty 1</button><div class="meta"><span>${names[p.k]}</span><u>View product page</u></div>`;
  body.classList.add('qv-open');P3.forEach(q=>q.g.style.visibility=q===p?'hidden':'');
  if(quiet)return;
- img.animate([{transform:was,opacity:.6},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+ img.animate([{transform:was,opacity:.6},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.22,1,.36,1)
+  ',fill:'backwards'});
  $('.rod').animate([{opacity:0},{opacity:1}],{duration:300,delay:450,fill:'backwards'});
  [...info.children].forEach((e,j)=>e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,delay:280+j*45,fill:'backwards'}));
  hover(-1)}
@@ -199,6 +201,9 @@ const WA_NUMBER='919537962396';
 $('.wa').onclick=e=>{let t='Namaste, mujhe Abuzar collection ke baare mein jaankari chahiye.';
  if(open>=0){const {size,q}=pick();t=`Namaste, mujhe ${names[P3[open].k]} chahiye. Size: ${size}, Quantity: ${q}.`}
  e.currentTarget.href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`};
+$('.co').onclick=e=>{if(!cart.length){e.preventDefault();return alert('Cart khali hai')}
+ const lines=cart.map((c,i)=>`${i+1}. ${names[c.k]} | Size ${c.size} | Qty ${c.q} | $${690*c.q}`),total=cart.reduce((a,c)=>a+690*c.q,0);
+ e.currentTarget.href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Namaste, mera order:\n'+lines.join('\n')+'\nTotal: $'+total)}`};
 function add(b){const i=open,p=P3[i],{size,q}=pick();adding=true;b.disabled=true;b.innerHTML='<i class="spin"></i>Adding…';
  setTimeout(()=>{const face=[...img.children].find(f=>f.style.opacity==='1'),r=face.getBoundingClientRect(),c=face.cloneNode();
   Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',zIndex:20,transformOrigin:'50% 42%'});body.append(c);hide();
@@ -209,7 +214,7 @@ function add(b){const i=open,p=P3[i],{size,q}=pick();adding=true;b.disabled=true
    $('.badge').animate([{scale:1},{scale:1.45},{scale:1}],{duration:500,easing:'cubic-bezier(.3,1.6,.5,1)'});
    bag.animate([{scale:1},{scale:1.22,rotate:'-6deg'},{scale:.94},{scale:1}],{duration:520,easing:'ease-out'})}},1000)}
 /* cart */
-const cart=[{k:3,size:'S',q:1},{k:1,size:'M',q:1},{k:2,size:'S',q:1}];
+const cart=[];
 function render(fresh){const n=cart.reduce((a,c)=>a+c.q,0),rows=$('.rows');$('.badge').textContent=$('.head b').textContent=n;rows.innerHTML='';
  cart.forEach((c,j)=>{const r=make('row',rows);r.innerHTML=`<div class="thumb"><div class="face"></div></div><div><h3>${names[c.k]}</h3>Size ${c.size}<br>$690.00<br><span class="qty"><button data-d="-1" data-j="${j}">−</button>${c.q}<button data-d="1" data-j="${j}">+</button></span><button data-d="0" data-j="${j}" aria-label="Remove">🗑</button></div><b>$${(690*c.q).toLocaleString('en-US')}.00</b>`;
   const f=r.querySelector('.face'),s=Math.min(76/340,96/(C.front[c.k][1]+6))*u;paint(f,'front',c.k,s);f.style.left=38*u-170*s+'px';
