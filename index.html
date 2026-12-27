@@ -166,7 +166,7 @@ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(
  drag.v=(e.clientX-drag.px)/Math.max(1,e.timeStamp-drag.at);drag.px=e.clientX;drag.at=e.timeStamp});
 addEventListener('pointerup',()=>{if(drag&&dragged)target-=drag.v*260;drag=null;zone.classList.remove('drag')});
 addEventListener('pointercancel',()=>{drag=null;zone.classList.remove('drag')});
-/* quick view */
+ /* quick view */
 const phone=()=>innerWidth<=820,hook=()=>({x:phone()?page.clientWidth/2:440*u,y:62*u,s:(phone()?.42:.9)*u});
 const from=p=>{const h=hook();return`translate(${p.x-h.x}px,${p.y-h.y}px) scale(${P.gs*u/h.s*(p.g.classList.contains('hov')?1.2:1)})`};
 function show(i,quiet){if(adding)return;const p=P3[i],h=hook(),was=from(p);token++;open=i;
@@ -180,8 +180,7 @@ function show(i,quiet){if(adding)return;const p=P3[i],h=hook(),was=from(p);token
  <button class="add">Add to cart · Size S · Qty 1</button><div class="meta"><span>${names[p.k]}</span><u>View product page</u></div>`;
  body.classList.add('qv-open');P3.forEach(q=>q.g.style.visibility=q===p?'hidden':'');
  if(quiet)return;
- img.animate([{transform:was,opacity:.6},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.22,1,.36,1)
-  ',fill:'backwards'});
+ img.animate([{transform:was,opacity:.6},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
  $('.rod').animate([{opacity:0},{opacity:1}],{duration:300,delay:450,fill:'backwards'});
  [...info.children].forEach((e,j)=>e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,delay:280+j*45,fill:'backwards'}));
  hover(-1)}
